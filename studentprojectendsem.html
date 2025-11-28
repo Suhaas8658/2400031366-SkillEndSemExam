@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Project Gallery</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Smooth fade animation for the modal */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Scale animation for images on hover */
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-indigo-600">My Portfolio</h1>
+                <p class="text-sm text-gray-500">Student Project Showcase</p>
+            </div>
+            <a href="mailto:student@example.com" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition">
+                Contact Me
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Gallery Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Filter/Description (Optional) -->
+        <div class="mb-8 text-center sm:text-left">
+            <h2 class="text-xl font-semibold mb-2">My Latest Work</h2>
+            <p class="text-gray-600 max-w-2xl">
+                Here is a collection of my academic and personal projects. Click on any card to view the project details in high resolution.
+            </p>
+        </div>
+
+        <!-- Grid Layout 
+             - grid-cols-1 (Mobile)
+             - sm:grid-cols-2 (Tablet)
+             - lg:grid-cols-3 (Desktop)
+        -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Content is injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            &copy; 2023 Student Name. All rights reserved. Built for Web Development 101.
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal (Hidden by default) -->
+    <div id="image-modal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4">
+        
+        <!-- Close Button -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 focus:outline-none">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Modal Content Container -->
+        <div class="bg-white rounded-lg overflow-hidden max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl relative" onclick="event.stopPropagation()">
+            
+            <!-- Full Image -->
+            <div class="relative bg-gray-100 flex-grow flex items-center justify-center overflow-hidden h-[60vh] sm:h-[70vh]">
+                <img id="modal-img" src="" alt="Project View" class="max-w-full max-h-full object-contain">
+            </div>
+
+            <!-- Details Panel -->
+            <div class="p-6 bg-white">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 id="modal-title" class="text-2xl font-bold text-gray-900">Project Title</h3>
+                    <span id="modal-tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                        Tag
+                    </span>
+                </div>
+                <p id="modal-desc" class="text-gray-600 mb-4">Description goes here.</p>
+                
+                <!-- Link to GitHub/Live Demo -->
+                <a href="#" id="modal-link" class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center">
+                    View Project Files
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // DATA: EDIT THIS SECTION WITH YOUR OWN PROJECTS
+        // Replace 'image' with your local file paths (e.g., 'images/project1.jpg')
+        const projects = [
+            {
+                id: 1,
+                title: "Library Management System",
+                category: "Java",
+                image: "https://picsum.photos/id/1/800/600", // Replace with local image path
+                description: "A desktop application built with Java Swing to manage book inventory and student records. Includes SQL database integration.",
+                link: "#"
+            },
+            {
+                id: 2,
+                title: "E-Commerce Website",
+                category: "Web Dev",
+                image: "https://picsum.photos/id/20/800/600", 
+                description: "A fully responsive front-end for a shoe store built using HTML, CSS, and JavaScript. Features a cart system.",
+                link: "#"
+            },
+            {
+                id: 3,
+                title: "Weather App",
+                category: "API Integration",
+                image: "https://picsum.photos/id/10/800/600",
+                description: "Fetches live weather data using the OpenWeatherMap API. Displays temperature, humidity, and conditions dynamically.",
+                link: "#"
+            },
+            {
+                id: 4,
+                title: "Data Analysis Dashboard",
+                category: "Python",
+                image: "https://picsum.photos/id/48/800/600",
+                description: "Visualizing sales data using Matplotlib and Pandas. Generates PDF reports automatically.",
+                link: "#"
+            },
+            {
+                id: 5,
+                title: "Task Manager",
+                category: "React",
+                image: "https://picsum.photos/id/6/800/600",
+                description: "A productivity tool to track daily tasks. Implements LocalStorage to save data between sessions.",
+                link: "#"
+            },
+            {
+                id: 6,
+                title: "Unity Game Level",
+                category: "Game Dev",
+                image: "https://picsum.photos/id/96/800/600",
+                description: "A 3D platformer level designed in Unity. Features custom C# scripts for player movement and physics.",
+                link: "#"
+            }
+        ];
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalTag = document.getElementById('modal-tag');
+
+        // Render the Grid
+        function renderGallery() {
+            galleryGrid.innerHTML = projects.map(project => `
+                <div 
+                    class="project-card bg-white rounded-xl shadow-md overflow-hidden cursor-pointer transform transition duration-300 hover:shadow-xl group"
+                    onclick="openModal(${project.id})"
+                >
+                    <div class="relative overflow-hidden h-48">
+                        <img src="${project.image}" alt="${project.title}" class="project-image w-full h-full object-cover transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300 flex items-center justify-center">
+                            <span class="text-white opacity-0 group-hover:opacity-100 font-medium tracking-wide border border-white px-4 py-2 rounded-full transform translate-y-4 group-hover:translate-y-0 transition">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="text-xs font-bold uppercase text-indigo-600 mb-2 tracking-wide">${project.category}</div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 truncate">${project.title}</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">${project.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open Modal
+        function openModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            modalImg.src = project.image;
+            modalTitle.textContent = project.title;
+            modalDesc.textContent = project.description;
+            modalTag.textContent = project.category;
+            
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = ''; // Clear source to prevent ghosting
+            }, 300); // Match CSS transition time
+        }
+
+        // Close on clicking outside the content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Initial Render
+        modal.classList.add('hidden'); // Ensure hidden on load
+        renderGallery();
+
+    </script>
+</body>
+</html>
